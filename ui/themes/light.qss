@@ -1,0 +1,179 @@
+/* GeezFlow light theme — restrained, Windows 11 inspired. */
+
+QMainWindow, QWidget {
+    background-color: #f5f5f7;
+    color: #1c1c1f;
+    font-family: "Segoe UI", "Noto Sans Ethiopic", "Ebrima", sans-serif;
+    /* No font-size here on purpose: the interface font size setting
+       (QApplication font) controls the base size. */
+}
+
+QWidget#sidebar {
+    background-color: #ececf0;
+    border-right: 1px solid #d4d4da;
+}
+
+QPushButton#navButton {
+    background-color: transparent;
+    color: #3f3f46;
+    border: none;
+    border-radius: 8px;
+    padding: 9px 14px;
+    text-align: left;
+    font-size: 13px;
+}
+QPushButton#navButton:hover {
+    background-color: #dcdce2;
+    color: #1c1c1f;
+}
+QPushButton#navButton:checked {
+    background-color: #2f6fed;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+QWidget#topbar {
+    background-color: #ffffff;
+    border-bottom: 1px solid #d4d4da;
+}
+
+QWidget#statusbar {
+    background-color: #ececf0;
+    border-top: 1px solid #d4d4da;
+    color: #5b5b64;
+}
+
+QPushButton {
+    background-color: #ffffff;
+    color: #1c1c1f;
+    border: 1px solid #c9c9d0;
+    border-radius: 8px;
+    padding: 8px 14px;
+}
+QPushButton:hover {
+    background-color: #eef0f4;
+}
+QPushButton:pressed {
+    background-color: #2f6fed;
+    border-color: #2f6fed;
+    color: #ffffff;
+}
+QPushButton:disabled {
+    color: #9a9aa2;
+    background-color: #ececf0;
+}
+
+QPushButton#cardButton {
+    background-color: #ffffff;
+    border: 1px solid #d9d9de;
+    border-radius: 12px;
+    padding: 16px;
+    text-align: left;
+}
+QPushButton#cardButton:hover {
+    background-color: #f2f5fb;
+    border-color: #2f6fed;
+}
+
+QPushButton#primaryButton {
+    background-color: #2f6fed;
+    border-color: #2f6fed;
+    color: #ffffff;
+    font-weight: 600;
+}
+QPushButton#primaryButton:hover {
+    background-color: #4a80f0;
+}
+
+QComboBox, QLineEdit, QTextEdit, QPlainTextEdit, QSpinBox {
+    background-color: #ffffff;
+    color: #1c1c1f;
+    border: 1px solid #c9c9d0;
+    border-radius: 8px;
+    padding: 6px 10px;
+    selection-background-color: #2f6fed;
+    selection-color: #ffffff;
+}
+QComboBox::drop-down {
+    border: none;
+    width: 20px;
+}
+QComboBox QAbstractItemView {
+    background-color: #ffffff;
+    color: #1c1c1f;
+    selection-background-color: #2f6fed;
+    selection-color: #ffffff;
+    border: 1px solid #c9c9d0;
+}
+
+QCheckBox {
+    spacing: 8px;
+}
+QCheckBox::indicator {
+    width: 16px;
+    height: 16px;
+    border: 1px solid #9a9aa2;
+    border-radius: 4px;
+    background-color: #ffffff;
+}
+QCheckBox::indicator:checked {
+    background-color: #2f6fed;
+    border-color: #2f6fed;
+}
+
+QLabel#heading {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1c1c1f;
+}
+QLabel#subheading {
+    font-size: 14px;
+    font-weight: 600;
+    color: #2c2c31;
+}
+QLabel#muted {
+    color: #5b5b64;
+}
+QLabel#cardTitle {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1c1c1f;
+}
+QLabel#cardDesc {
+    color: #5b5b64;
+}
+
+QScrollArea {
+    border: none;
+    background-color: transparent;
+}
+
+QListWidget {
+    background-color: #ffffff;
+    border: 1px solid #d9d9de;
+    border-radius: 8px;
+    padding: 4px;
+}
+QListWidget::item {
+    padding: 6px 8px;
+    border-radius: 6px;
+}
+QListWidget::item:selected {
+    background-color: #2f6fed;
+    color: #ffffff;
+}
+
+QStatusBar {
+    background-color: #ececf0;
+    color: #5b5b64;
+}
+QStatusBar::item {
+    border: none;
+}
+
+QToolTip {
+    background-color: #ffffff;
+    color: #1c1c1f;
+    border: 1px solid #c9c9d0;
+    padding: 4px 8px;
+}
