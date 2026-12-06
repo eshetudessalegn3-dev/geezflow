@@ -1,0 +1,38 @@
+# GeezFlow — Phase 5 dependencies (pinned)
+# PySide6-Essentials only: QtWidgets/QtCore/QtGui/QtTest. The full
+# PySide6 metapackage (Addons/WebEngine/Pdf) is NOT needed and is left
+# out on purpose to keep the install light for older computers.
+# No new dependencies in Phase 3 (the keyboard engine is pure Python
+# and loads keyboard_layouts/amharic/phonetic.json).
+PySide6-Essentials==6.12.1
+pytest==9.2.0
+# DOCX export only (editor "Export DOCX"). No other new dependency.
+python-docx==1.1.0
+# Phase 6 — long-form transcription (see docs/phase6.md for the
+# ffmpeg decision): PyAV is pinned to 18.1.1 because pip currently
+# resolves it to 19.x, whose av.open() rejects the `metadata_errors`
+# keyword faster-whisper 1.2.1 passes — that broke all non-WAV
+# decoding in Phase 5. av 18.1.1 accepts the keyword, decodes
+# MP3/M4A/FLAC/OGG/etc. (verified headlessly, docs/phase6.md §1),
+# satisfies faster-whisper's `av>=11` requirement, and ships
+# Windows (cp311-abi3, works on 3.12) + Linux wheels, so the
+# Windows installer needs no system ffmpeg. BSD-3-Clause.
+# imageio-ffmpeg was evaluated and rejected: its Windows binary is
+# ~87 MB (vs av's ~29 MB wheel, already a faster-whisper
+# dependency) and it would add subprocess management for no gain.
+av==18.1.1
+# Phase 5 — voice typing (see docs/phase5.md for why each is here):
+# faster-whisper: the real ASR backend (CTranslate2, CPU, int8). MIT.
+#   Transitive deps include ctranslate2, onnxruntime (VAD filtering),
+#   tokenizers, huggingface-hub, av. NOTE: pip currently resolves av
+#   to 19.x, whose av.open() rejects the metadata_errors keyword
+#   faster-whisper 1.2.1 passes — so GeezFlow decodes WAV itself
+#   (stdlib + numpy) and passes float arrays to faster-whisper.
+#   Only WAV input is supported in Phase 5 for exactly this reason.
+faster-whisper==1.2.1
+# sounddevice: microphone input (PortAudio). The wheel bundles
+# PortAudio on Windows/macOS; on Linux the system libportaudio2
+# package is needed. BSD-3-Clause.
+sounddevice==0.5.2
+# numpy: audio buffers, resampling, RMS level meter. BSD-3-Clause.
+numpy==2.3.4

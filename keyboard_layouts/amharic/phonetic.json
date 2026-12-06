@@ -1,0 +1,622 @@
+{
+  "id": "amharic_phonetic",
+  "name": "Amharic Phonetic (GFF-compatible)",
+  "version": "1.0.0",
+  "source": "Ge'ez Frontier Foundation (GFF) Amharic keyboard, Keyman help page help.keyman.com/keyboard/gff_amharic/3.2.1/gff_amharic (typing tables, punctuation, numerals) and the GFF Amharic Typing Manual (AmharicTyping-English.pdf). Digraph aliases verified against shobfree.com/amharic-phonetic-typing-geez-fidel and onlinekeyboards.net/amharic (transliteration list). Fidel code points cross-checked against the Unicode Ethiopic block.",
+  "notes": [
+    "Suffix pattern per consonant family: +e 1st order, +u 2nd, +i 3rd, +a 4th, +ie 5th, bare 6th, +o 7th, +ua 8th (labialised wa form).",
+    "Labialised q/g/k/K/hh families take a second vowel after u/w: e.g. que/qwe = 1st labialised, quu/qwu = 2nd, qui/qwi = 3rd, qua/qwa = 4th, quie/qwie = 5th. Both u- and w-spellings work. These families have 7 orders, not 8: their wa form IS the labialised one (qua -> ቋ), and the Unicode 8th-slot characters (ቇ ኇ ኯ ጏ) are not Amharic forms in GFF.",
+    "Every non-labialised family also accepts a 'wa' suffix for its 8th form (lwa = lua).",
+    "Standalone vowels follow the GFF table: a/u/i/e/o give the glottal series, aa/aaa/aaaa and ee/ii/uu/oo/iie give the pharyngeal series; a lone capital E gives the 5th-order glottal (SERA convention).",
+    "The '`' (backtick) family is the pharyngeal series: `e/`u/`i/`a/`ie/bare/`o. It has no 8th form in Unicode.",
+    "The 'K' (kha-kaf) family likewise has no plain 8th form in Unicode (U+12BF is unassigned); 'Kua'/'Kwa' instead reach its labialised wa form (ዃ) through the labialised spellings."
+  ],
+  "orders": {
+    "e": 1,
+    "u": 2,
+    "i": 3,
+    "a": 4,
+    "ie": 5,
+    "bare": 6,
+    "o": 7,
+    "ua": 8
+  },
+  "families": [
+    {
+      "key": "h",
+      "name": "hoy",
+      "orders": {
+        "e": "ሀ",
+        "u": "ሁ",
+        "i": "ሂ",
+        "a": "ሃ",
+        "ie": "ሄ",
+        "bare": "ህ",
+        "o": "ሆ",
+        "ua": "ሇ"
+      }
+    },
+    {
+      "key": "l",
+      "name": "lawe",
+      "orders": {
+        "e": "ለ",
+        "u": "ሉ",
+        "i": "ሊ",
+        "a": "ላ",
+        "ie": "ሌ",
+        "bare": "ል",
+        "o": "ሎ",
+        "ua": "ሏ"
+      }
+    },
+    {
+      "key": "H",
+      "name": "hawt",
+      "orders": {
+        "e": "ሐ",
+        "u": "ሑ",
+        "i": "ሒ",
+        "a": "ሓ",
+        "ie": "ሔ",
+        "bare": "ሕ",
+        "o": "ሖ",
+        "ua": "ሗ"
+      }
+    },
+    {
+      "key": "m",
+      "name": "may",
+      "orders": {
+        "e": "መ",
+        "u": "ሙ",
+        "i": "ሚ",
+        "a": "ማ",
+        "ie": "ሜ",
+        "bare": "ም",
+        "o": "ሞ",
+        "ua": "ሟ"
+      }
+    },
+    {
+      "key": "ss",
+      "name": "sawt",
+      "orders": {
+        "e": "ሠ",
+        "u": "ሡ",
+        "i": "ሢ",
+        "a": "ሣ",
+        "ie": "ሤ",
+        "bare": "ሥ",
+        "o": "ሦ",
+        "ua": "ሧ"
+      }
+    },
+    {
+      "key": "r",
+      "name": "res",
+      "orders": {
+        "e": "ረ",
+        "u": "ሩ",
+        "i": "ሪ",
+        "a": "ራ",
+        "ie": "ሬ",
+        "bare": "ር",
+        "o": "ሮ",
+        "ua": "ሯ"
+      }
+    },
+    {
+      "key": "s",
+      "name": "sat",
+      "orders": {
+        "e": "ሰ",
+        "u": "ሱ",
+        "i": "ሲ",
+        "a": "ሳ",
+        "ie": "ሴ",
+        "bare": "ስ",
+        "o": "ሶ",
+        "ua": "ሷ"
+      }
+    },
+    {
+      "key": "x",
+      "name": "sha-sat",
+      "orders": {
+        "e": "ሸ",
+        "u": "ሹ",
+        "i": "ሺ",
+        "a": "ሻ",
+        "ie": "ሼ",
+        "bare": "ሽ",
+        "o": "ሾ",
+        "ua": "ሿ"
+      }
+    },
+    {
+      "key": "q",
+      "name": "qaf",
+      "orders": {
+        "e": "ቀ",
+        "u": "ቁ",
+        "i": "ቂ",
+        "a": "ቃ",
+        "ie": "ቄ",
+        "bare": "ቅ",
+        "o": "ቆ"
+      },
+      "labialized": {
+        "we": "ቈ",
+        "wu": "ቍ",
+        "wi": "ቊ",
+        "wa": "ቋ",
+        "wie": "ቌ"
+      }
+    },
+    {
+      "key": "b",
+      "name": "bet",
+      "orders": {
+        "e": "በ",
+        "u": "ቡ",
+        "i": "ቢ",
+        "a": "ባ",
+        "ie": "ቤ",
+        "bare": "ብ",
+        "o": "ቦ",
+        "ua": "ቧ"
+      }
+    },
+    {
+      "key": "v",
+      "name": "ve-bet",
+      "orders": {
+        "e": "ቨ",
+        "u": "ቩ",
+        "i": "ቪ",
+        "a": "ቫ",
+        "ie": "ቬ",
+        "bare": "ቭ",
+        "o": "ቮ",
+        "ua": "ቯ"
+      }
+    },
+    {
+      "key": "t",
+      "name": "tawe",
+      "orders": {
+        "e": "ተ",
+        "u": "ቱ",
+        "i": "ቲ",
+        "a": "ታ",
+        "ie": "ቴ",
+        "bare": "ት",
+        "o": "ቶ",
+        "ua": "ቷ"
+      }
+    },
+    {
+      "key": "c",
+      "name": "ca-tawe",
+      "orders": {
+        "e": "ቸ",
+        "u": "ቹ",
+        "i": "ቺ",
+        "a": "ቻ",
+        "ie": "ቼ",
+        "bare": "ች",
+        "o": "ቾ",
+        "ua": "ቿ"
+      }
+    },
+    {
+      "key": "hh",
+      "name": "harm",
+      "orders": {
+        "e": "ኀ",
+        "u": "ኁ",
+        "i": "ኂ",
+        "a": "ኃ",
+        "ie": "ኄ",
+        "bare": "ኅ",
+        "o": "ኆ"
+      },
+      "labialized": {
+        "we": "ኈ",
+        "wu": "ኍ",
+        "wi": "ኊ",
+        "wa": "ኋ",
+        "wie": "ኌ"
+      }
+    },
+    {
+      "key": "n",
+      "name": "nahas",
+      "orders": {
+        "e": "ነ",
+        "u": "ኑ",
+        "i": "ኒ",
+        "a": "ና",
+        "ie": "ኔ",
+        "bare": "ን",
+        "o": "ኖ",
+        "ua": "ኗ"
+      }
+    },
+    {
+      "key": "N",
+      "name": "nya-nahas",
+      "orders": {
+        "e": "ኘ",
+        "u": "ኙ",
+        "i": "ኚ",
+        "a": "ኛ",
+        "ie": "ኜ",
+        "bare": "ኝ",
+        "o": "ኞ",
+        "ua": "ኟ"
+      }
+    },
+    {
+      "key": "`",
+      "name": "ayn",
+      "orders": {
+        "e": "ዐ",
+        "u": "ዑ",
+        "i": "ዒ",
+        "a": "ዓ",
+        "ie": "ዔ",
+        "bare": "ዕ",
+        "o": "ዖ"
+      }
+    },
+    {
+      "key": "k",
+      "name": "kaf",
+      "orders": {
+        "e": "ከ",
+        "u": "ኩ",
+        "i": "ኪ",
+        "a": "ካ",
+        "ie": "ኬ",
+        "bare": "ክ",
+        "o": "ኮ"
+      },
+      "labialized": {
+        "we": "ኰ",
+        "wu": "ኵ",
+        "wi": "ኲ",
+        "wa": "ኳ",
+        "wie": "ኴ"
+      }
+    },
+    {
+      "key": "K",
+      "name": "kha-kaf",
+      "orders": {
+        "e": "ኸ",
+        "u": "ኹ",
+        "i": "ኺ",
+        "a": "ኻ",
+        "ie": "ኼ",
+        "bare": "ኽ",
+        "o": "ኾ"
+      },
+      "labialized": {
+        "we": "ዀ",
+        "wu": "ዅ",
+        "wi": "ዂ",
+        "wa": "ዃ",
+        "wie": "ዄ"
+      }
+    },
+    {
+      "key": "w",
+      "name": "wawe",
+      "orders": {
+        "e": "ወ",
+        "u": "ዉ",
+        "i": "ዊ",
+        "a": "ዋ",
+        "ie": "ዌ",
+        "bare": "ው",
+        "o": "ዎ",
+        "ua": "ዏ"
+      }
+    },
+    {
+      "key": "z",
+      "name": "zay",
+      "orders": {
+        "e": "ዘ",
+        "u": "ዙ",
+        "i": "ዚ",
+        "a": "ዛ",
+        "ie": "ዜ",
+        "bare": "ዝ",
+        "o": "ዞ",
+        "ua": "ዟ"
+      }
+    },
+    {
+      "key": "Z",
+      "name": "zha-zay",
+      "orders": {
+        "e": "ዠ",
+        "u": "ዡ",
+        "i": "ዢ",
+        "a": "ዣ",
+        "ie": "ዤ",
+        "bare": "ዥ",
+        "o": "ዦ",
+        "ua": "ዧ"
+      }
+    },
+    {
+      "key": "y",
+      "name": "yaman",
+      "orders": {
+        "e": "የ",
+        "u": "ዩ",
+        "i": "ዪ",
+        "a": "ያ",
+        "ie": "ዬ",
+        "bare": "ይ",
+        "o": "ዮ",
+        "ua": "ዯ"
+      }
+    },
+    {
+      "key": "d",
+      "name": "dent",
+      "orders": {
+        "e": "ደ",
+        "u": "ዱ",
+        "i": "ዲ",
+        "a": "ዳ",
+        "ie": "ዴ",
+        "bare": "ድ",
+        "o": "ዶ",
+        "ua": "ዷ"
+      }
+    },
+    {
+      "key": "j",
+      "name": "ja-dent",
+      "orders": {
+        "e": "ጀ",
+        "u": "ጁ",
+        "i": "ጂ",
+        "a": "ጃ",
+        "ie": "ጄ",
+        "bare": "ጅ",
+        "o": "ጆ",
+        "ua": "ጇ"
+      }
+    },
+    {
+      "key": "g",
+      "name": "gaml",
+      "orders": {
+        "e": "ገ",
+        "u": "ጉ",
+        "i": "ጊ",
+        "a": "ጋ",
+        "ie": "ጌ",
+        "bare": "ግ",
+        "o": "ጎ"
+      },
+      "labialized": {
+        "we": "ጐ",
+        "wu": "ጕ",
+        "wi": "ጒ",
+        "wa": "ጓ",
+        "wie": "ጔ"
+      }
+    },
+    {
+      "key": "T",
+      "name": "tayt",
+      "orders": {
+        "e": "ጠ",
+        "u": "ጡ",
+        "i": "ጢ",
+        "a": "ጣ",
+        "ie": "ጤ",
+        "bare": "ጥ",
+        "o": "ጦ",
+        "ua": "ጧ"
+      }
+    },
+    {
+      "key": "C",
+      "name": "ca-tayt",
+      "orders": {
+        "e": "ጨ",
+        "u": "ጩ",
+        "i": "ጪ",
+        "a": "ጫ",
+        "ie": "ጬ",
+        "bare": "ጭ",
+        "o": "ጮ",
+        "ua": "ጯ"
+      }
+    },
+    {
+      "key": "P",
+      "name": "payt",
+      "orders": {
+        "e": "ጰ",
+        "u": "ጱ",
+        "i": "ጲ",
+        "a": "ጳ",
+        "ie": "ጴ",
+        "bare": "ጵ",
+        "o": "ጶ",
+        "ua": "ጷ"
+      }
+    },
+    {
+      "key": "S",
+      "name": "saday",
+      "orders": {
+        "e": "ጸ",
+        "u": "ጹ",
+        "i": "ጺ",
+        "a": "ጻ",
+        "ie": "ጼ",
+        "bare": "ጽ",
+        "o": "ጾ",
+        "ua": "ጿ"
+      }
+    },
+    {
+      "key": "SS",
+      "name": "tsappa",
+      "orders": {
+        "e": "ፀ",
+        "u": "ፁ",
+        "i": "ፂ",
+        "a": "ፃ",
+        "ie": "ፄ",
+        "bare": "ፅ",
+        "o": "ፆ",
+        "ua": "ፇ"
+      }
+    },
+    {
+      "key": "f",
+      "name": "af",
+      "orders": {
+        "e": "ፈ",
+        "u": "ፉ",
+        "i": "ፊ",
+        "a": "ፋ",
+        "ie": "ፌ",
+        "bare": "ፍ",
+        "o": "ፎ",
+        "ua": "ፏ"
+      }
+    },
+    {
+      "key": "p",
+      "name": "psa",
+      "orders": {
+        "e": "ፐ",
+        "u": "ፑ",
+        "i": "ፒ",
+        "a": "ፓ",
+        "ie": "ፔ",
+        "bare": "ፕ",
+        "o": "ፖ",
+        "ua": "ፗ"
+      }
+    }
+  ],
+  "aliases": {
+    "sh": "x",
+    "ch": "c",
+    "ny": "N",
+    "zh": "Z",
+    "ts": "S",
+    "tz": "SS",
+    "gn": "N",
+    "ph": "P",
+    "sz": "ss",
+    "kh": "K",
+    "th": "T"
+  },
+  "capital_aliases": {
+    "l": "L",
+    "m": "M",
+    "r": "R",
+    "b": "B",
+    "v": "V",
+    "q": "Q",
+    "g": "G",
+    "j": "J",
+    "f": "F",
+    "w": "W",
+    "y": "Y",
+    "d": "D",
+    "x": "X"
+  },
+  "standalone_vowels": {
+    "a": "አ",
+    "u": "ኡ",
+    "i": "ኢ",
+    "e": "እ",
+    "o": "ኦ",
+    "ie": "ኤ",
+    "E": "ኤ",
+    "Ie": "ኤ",
+    "IE": "ኤ",
+    "aa": "ዓ",
+    "aaa": "ዐ",
+    "aaaa": "ኣ",
+    "AA": "ዓ",
+    "AAA": "ዐ",
+    "AAAA": "ኣ",
+    "ee": "ዕ",
+    "ii": "ዒ",
+    "uu": "ዑ",
+    "oo": "ዖ",
+    "EE": "ዕ",
+    "II": "ዒ",
+    "UU": "ዑ",
+    "OO": "ዖ",
+    "iie": "ዔ",
+    "IIE": "ዔ",
+    "ua": "ኧ",
+    "A": "አ",
+    "U": "ኡ",
+    "I": "ኢ",
+    "O": "ኦ"
+  },
+  "punctuation": {
+    ":": "፡",
+    "::": "።",
+    ",": "፣",
+    ",,": "፥",
+    ";": "፤",
+    ";;": ";",
+    ":-": "፦",
+    ":+": "፠",
+    ":#": "፨",
+    "?": "?",
+    "??": "፧",
+    "<": "‹",
+    ">": "›",
+    "<<": "«",
+    ">>": "»"
+  },
+  "numbers": {
+    "prefix": "#",
+    "escape": "##",
+    "digits": [
+      "፩",
+      "፪",
+      "፫",
+      "፬",
+      "፭",
+      "፮",
+      "፯",
+      "፰",
+      "፱"
+    ],
+    "tens": [
+      "፲",
+      "፳",
+      "፴",
+      "፵",
+      "፶",
+      "፷",
+      "፸",
+      "፹",
+      "፺"
+    ],
+    "hundred": "፻",
+    "ten_thousand": "፼"
+  }
+}
