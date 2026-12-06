@@ -1,0 +1,93 @@
+name: GeezFlow Windows build
+
+# Builds the Windows installer: pytest -> PyInstaller -> Inno Setup.
+# Runs on every push to main, on every v* tag (which also creates
+# a GitHub Release with the setup.exe attached), and on demand.
+# The test audio fixtures are fetched by the tests themselves on
+# first use (see tests/fixtures/README.md) — no fixture files are
+# committed to the repo, so checkout works through the push_files
+# UTF-8-only path.
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write  # needed only by the release step on v* tags
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run tests (headless)
+        run: QT_QPA_PLATFORM=offscreen python -m pytest tests/ -v
+
+      - name: Smoke test
+        run: QT_QPA_PLATFORM=offscreen python tests/smoke_run.py
+
+      - name: Install PyInstaller (build tool only, not a runtime dep)
+        # Pinned so a PyInstaller release can never silently change
+        # the bundle under us; bump deliberately after testing.
+        run: pip install pyinstaller==6.22.3
+
+      - name: Build the app bundle
+        run: pyinstaller geezflow.spec --noconfirm --clean
+
+      - name: Check the bundle was produced
+        shell: pwsh
+        run: |
+          if (-not (Test-Path dist\GeezFlow\GeezFlow.exe)) {
+            throw "PyInstaller did not produce dist\GeezFlow\GeezFlow.exe"
+          }
+          Get-ChildItem dist\GeezFlow -Recurse | Measure-Object -Property Length -Sum
+
+      - name: Install Inno Setup (via Chocolatey)
+        # Why Chocolatey and not a third-party Inno Setup action:
+        # Chocolatey is preinstalled on windows-latest, so this is
+        # one command with no extra GitHub Action to trust, and the
+        # version is pinned (6.7.1, a real Chocolatey package
+        # version) so the compiler cannot drift. The script uses
+        # only long-stable Inno 6 directives. If Chocolatey ever
+        # drops 6.7.1, remove the --version flag to take the latest.
+        run: choco install innosetup --version 6.7.1 -y
+
+      - name: Compile the installer
+        shell: pwsh
+        run: |
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" installer\geezflow.iss
+          if (-not (Test-Path installer\output\GeezFlowSetup.exe)) {
+            throw "Inno Setup did not produce installer\output\GeezFlowSetup.exe"
+          }
+
+      - name: Upload the installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: GeezFlowSetup
+          path: installer/output/GeezFlowSetup.exe
+          if-no-files-found: error
+
+      - name: Upload the raw app folder
+        uses: actions/upload-artifact@v4
+        with:
+          name: GeezFlow-exe-folder
+          path: dist/GeezFlow
+          if-no-files-found: error
+
+      - name: Create a GitHub Release (tags only)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: installer/output/GeezFlowSetup.exe
+          generate_release_notes: true

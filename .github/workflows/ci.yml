@@ -1,0 +1,31 @@
+name: GeezFlow CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install system libraries for Qt
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libegl1 libportaudio2
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      # Test audio fixtures are NOT in the repo (they cannot be
+      # pushed as binaries): the tests fetch the real FLEURS clip
+      # from Hugging Face on first use and generate the rest
+      # (see tests/fixtures/README.md). Offline, the real-audio
+      # tests skip cleanly and the rest still pass.
+      - name: Run tests (headless)
+        run: QT_QPA_PLATFORM=offscreen python -m pytest tests/ -v
+      - name: Smoke test
+        run: QT_QPA_PLATFORM=offscreen python tests/smoke_run.py
