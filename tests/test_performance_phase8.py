@@ -28,7 +28,6 @@ Test doubles in this file only (labelled, never in the product):
 import json
 import os
 import re
-import resource
 import subprocess
 import sys
 import tempfile
@@ -77,13 +76,17 @@ STARTUP_TIME_BOUND_SECONDS = 5.0
 STARTUP_RSS_BOUND_MB = 300.0
 
 
-def _rss_mb() -> float:
-    """Current RSS of this process in MB (Linux /proc)."""
-    with open("/proc/self/status") as handle:
-        for line in handle:
-            if line.startswith("VmRSS:"):
-                return int(line.split()[1]) / 1024.0
-    raise RuntimeError("VmRSS not found in /proc/self/status")
+def _rss_mb() -> float | None:
+    """Current RSS of this process in MB, or None where the platform
+    has no /proc (e.g. Windows) — callers must tolerate None."""
+    try:
+        with open("/proc/self/status") as handle:
+            for line in handle:
+                if line.startswith("VmRSS:"):
+                    return int(line.split()[1]) / 1024.0
+    except OSError:
+        return None
+    return None
 
 
 def _make_tone_wav(path: Path, seconds: float) -> Path:
@@ -466,7 +469,12 @@ def test_long_audio_pipeline_memory_stays_bounded(tmp_path):
     to words, not audio bytes). Temp chunk files are cleaned up.
     """
     wav = _make_tone_wav(tmp_path / "ten-min.wav", 600.0)
-    samples: list[float] = []
+    samples: list[float | None] = []
+    # Snapshot pre-existing chunk dirs: the temp dir may already hold
+    # unrelated geezflow-chunk-* entries (e.g. from other tooling);
+    # only dirs created by THIS run count as leftovers.
+    chunk_glob = Path(tempfile.gettempdir()).glob("geezflow-chunk-*")
+    pre_existing = set(chunk_glob)
 
     def progress(done, total):
         samples.append(_rss_mb())
@@ -481,12 +489,14 @@ def test_long_audio_pipeline_memory_stays_bounded(tmp_path):
     assert len(result["chunks"]) == 24
     assert len(result["segments"]) > 0
     assert len(samples) == 24
-    growth = max(samples[2:]) - min(samples[2:])
-    assert growth < 30.0, f"RSS drifted {growth:.1f} MB over the run"
-    assert after - before < 50.0, (
-        f"RSS grew {after - before:.1f} MB over a 10-minute run")
+    if before is not None and after is not None and all(
+            s is not None for s in samples):
+        growth = max(samples[2:]) - min(samples[2:])
+        assert growth < 30.0, f"RSS drifted {growth:.1f} MB over the run"
+        assert after - before < 50.0, (
+            f"RSS grew {after - before:.1f} MB over a 10-minute run")
     leftovers = [p for p in Path(tempfile.gettempdir()).glob(
-        "geezflow-chunk-*")]
+        "geezflow-chunk-*") if p not in pre_existing]
     assert leftovers == [], f"chunk temp dirs left behind: {leftovers}"
 
 
