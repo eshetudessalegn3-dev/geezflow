@@ -32,10 +32,14 @@ jobs:
           pip install -r requirements.txt
 
       - name: Run tests (headless)
-        run: QT_QPA_PLATFORM=offscreen python -m pytest tests/ -v
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: python -m pytest tests/ -v
 
       - name: Smoke test
-        run: QT_QPA_PLATFORM=offscreen python tests/smoke_run.py
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: python tests/smoke_run.py
 
       - name: Install PyInstaller (build tool only, not a runtime dep)
         # Pinned so a PyInstaller release can never silently change
