@@ -1,0 +1,20 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.db
+*.log
+build/
+dist/
+*.egg-info/
+# Phase 9: test audio fixtures are fetched/generated, never committed
+# (they cannot be pushed through the UTF-8-only push_files path).
+tests/fixtures/*.wav
+tests/fixtures/*.mp3
+tests/fixtures/*.m4a
+tests/fixtures/*.flac
+tests/fixtures/*.ogg
+# Phase 9: Inno Setup output (installer/output/GeezFlowSetup.exe)
+installer/output/
+.DS_Store
+Thumbs.db
